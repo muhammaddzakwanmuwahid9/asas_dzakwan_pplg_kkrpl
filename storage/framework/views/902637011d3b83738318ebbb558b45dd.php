@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Guru - PPLG</title>
+
     <style>
         * {
             margin: 0;
@@ -17,7 +19,7 @@
             color: #000000;
         }
 
-        /* Navbar (Sama dengan halaman Dashboard) */
+        /* Navbar */
         .navbar {
             background-color: #1b3818;
             height: 75px;
@@ -28,21 +30,21 @@
         }
 
         .logo-circle {
-            width: 48px;
-            height: 48px;
-            background-color: #ffffff;
+            width: 50px;
+            height: 50px;
+            background-color: white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            padding: 6px;
         }
 
-        .logo-p {
-            width: 30px;
-            height: 36px;
-            background: linear-gradient(135deg, #27ae60, #2980b9);
-            border-radius: 6px 18px 18px 6px;
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .nav-menu {
@@ -52,15 +54,16 @@
 
         .nav-menu a {
             background-color: #0e170d;
-            color: #ffffff;
+            color: white;
             text-decoration: none;
             padding: 8px 24px;
             font-size: 14px;
             border-radius: 2px;
-            transition: background-color 0.3s;
+            transition: 0.3s;
         }
 
-        .nav-menu a:hover, .nav-menu a.active {
+        .nav-menu a:hover,
+        .nav-menu a.active {
             background-color: #2c4c28;
         }
 
@@ -71,7 +74,7 @@
             padding: 0 20px;
         }
 
-        /* Header Judul Abu-abu di Atas */
+        /* Judul Halaman */
         .page-title-box {
             background-color: #d9d9d9;
             padding: 15px 20px;
@@ -82,117 +85,155 @@
             text-transform: lowercase;
         }
 
-        /* Kotak Hijau Pembungkus Tabel */
+        /* Kotak Tabel */
         .table-wrapper {
             background-color: #166c0c;
             padding: 35px 40px;
         }
 
-        /* Styling Tabel Data Guru */
+        /* Tabel */
         table {
             width: 100%;
             border-collapse: separate;
-            border-spacing: 0 18px; /* Memberi jarak antar baris seperti di Figma */
+            border-spacing: 0 18px;
         }
 
         th, td {
-            background-color: #ffffff;
+            background-color: white;
             padding: 16px 25px;
             text-align: left;
             font-size: 18px;
             font-weight: bold;
-            color: #000000;
+            color: black;
         }
 
-        /* Mengatur lebar kolom nomor */
-        th:first-child, td:first-child {
+        th:first-child,
+        td:first-child {
             width: 120px;
             text-align: center;
-        }
-
-        /* Memberi garis pemisah vertikal tipis antara kolom No dan Nama */
-        th:first-child, td:first-child {
             border-right: 2px solid #166c0c;
         }
 
-        /* Responsif untuk layar kecil */
+        /* Responsive */
         @media (max-width: 768px) {
-            .table-wrapper {
-                padding: 20px 15px;
+
+            .navbar {
+                padding: 0 15px;
             }
+
+            .nav-menu {
+                gap: 8px;
+            }
+
+            .nav-menu a {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .container {
+                padding: 0 10px;
+            }
+
+            .table-wrapper {
+                padding: 20px 10px;
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 500px;
+            }
+
             th, td {
                 padding: 12px 15px;
                 font-size: 15px;
             }
-            th:first-child, td:first-child {
+
+            th:first-child,
+            td:first-child {
                 width: 70px;
             }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- Bagian Navigasi -->
+    <!-- Navbar -->
     <nav class="navbar">
-        <div class="logo-circle">
-            <div class="logo-p"></div>
-        </div>
+
+        <a href="/" class="logo-circle">
+            <img src="<?php echo e(asset('image/pplg.png')); ?>" alt="Logo PPLG">
+        </a>
+
         <div class="nav-menu">
             <a href="/">Dashboard</a>
-            <a href="/dataguru" class="active">data guru</a>
-            <a href="/about">about</a>
+            <a href="/dataguru" class="active">Data Guru</a>
+            <a href="/about">About</a>
         </div>
+
     </nav>
 
     <!-- Konten Utama -->
     <main class="container">
-        
-        <!-- Judul Halaman -->
+
+        <!-- Judul -->
         <div class="page-title-box">
-            data guru
+            Data Guru
         </div>
 
-        <!-- Kotak Hijau Isi Tabel -->
+        <!-- Tabel Data Guru -->
         <section class="table-wrapper">
+
             <table>
+
                 <thead>
                     <tr>
-                        <th>no</th>
-                        <th>nama guru</th>
-                        <th>mata pelajaran</th>
+                        <th>No</th>
+                        <th>Nama Guru</th>
+                        <th>Mata Pelajaran</th>
                     </tr>
                 </thead>
+
                 <tbody>
+
                     <tr>
                         <td>1.</td>
-                        <td>pak deni </td>
-                        <td>database</td>
+                        <td>Pak Deni</td>
+                        <td>Database</td>
                     </tr>
+
                     <tr>
                         <td>2.</td>
-                        <td>pak bintang </td>
-                        <td>laravel</td>
+                        <td>Pak Bintang</td>
+                        <td>Laravel</td>
                     </tr>
+
                     <tr>
                         <td>3.</td>
-                        <td>pak andi </td>
-                        <td>figma</td>
+                        <td>Pak Andi</td>
+                        <td>Figma</td>
                     </tr>
+
                     <tr>
                         <td>4.</td>
-                        <td>pak adi </td>
-                        <td>css</td>
+                        <td>Pak Adi</td>
+                        <td>CSS</td>
                     </tr>
+
                     <tr>
                         <td>5.</td>
-                        <td>ibu suminar </td>
-                        <td>brd</td>
+                        <td>Ibu Suminar</td>
+                        <td>BRD</td>
                     </tr>
+
                 </tbody>
+
             </table>
+
         </section>
 
     </main>
 
 </body>
-</html><?php /**PATH C:\laragon\www\asas_m.dzakwan.m_xipplg1_kkrpl\resources\views/dataguru.blade.php ENDPATH**/ ?>
+</html>
+<?php /**PATH C:\laragon\www\asas_m.dzakwan.m_xipplg1_kkrpl\resources\views/dataguru.blade.php ENDPATH**/ ?>

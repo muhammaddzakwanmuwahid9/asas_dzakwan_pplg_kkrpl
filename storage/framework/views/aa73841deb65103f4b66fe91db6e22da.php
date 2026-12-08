@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Profil Saya</title>
+    <title>About - PPLG</title>
+
     <style>
         * {
             margin: 0;
@@ -13,11 +15,8 @@
         }
 
         body {
-            background-color: #166c0c; /* Latar belakang hijau penuh sesuai Figma */
+            background-color: #ffffff;
             color: #000000;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
 
         /* Navbar */
@@ -31,21 +30,21 @@
         }
 
         .logo-circle {
-            width: 48px;
-            height: 48px;
-            background-color: #ffffff;
+            width: 50px;
+            height: 50px;
+            background-color: white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            padding: 6px;
         }
 
-        .logo-p {
-            width: 30px;
-            height: 36px;
-            background: linear-gradient(135deg, #27ae60, #2980b9);
-            border-radius: 6px 18px 18px 6px;
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .nav-menu {
@@ -55,141 +54,204 @@
 
         .nav-menu a {
             background-color: #0e170d;
-            color: #ffffff;
+            color: white;
             text-decoration: none;
             padding: 8px 24px;
             font-size: 14px;
             border-radius: 2px;
-            transition: background-color 0.3s;
+            transition: 0.3s;
         }
 
-        .nav-menu a:hover, .nav-menu a.active {
+        .nav-menu a:hover,
+        .nav-menu a.active {
             background-color: #2c4c28;
         }
 
-        /* Konten Utama Profil */
-        .profile-container {
-            max-width: 1000px;
-            width: 100%;
-            margin: 60px auto;
-            padding: 0 40px;
+        /* Container */
+        .container {
+            max-width: 1150px;
+            margin: 25px auto;
+            padding: 0 20px;
         }
 
-        .profile-wrapper {
-            display: flex;
-            align-items: flex-start;
-            gap: 60px;
+        /* Kotak Hijau */
+        .green-board {
+            background-color: #166c0c;
+            min-height: 550px;
+            padding: 40px 45px;
         }
 
-        /* Bagian Kiri: Judul & Foto Bulat */
-        .profile-left {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 25px;
-        }
-
-        .profile-left h2 {
-            font-size: 20px;
-            font-weight: bold;
-            color: #000000;
+        /* Judul */
+        .profile-title {
+            font-size: 24px;
+            margin-bottom: 35px;
+            color: black;
             text-transform: lowercase;
         }
 
+        /* Isi Profil */
+        .profile-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding: 0 30px;
+        }
+
+        /* Foto Profil */
         .profile-photo {
-            width: 220px;
-            height: 220px;
+            width: 180px;
+            height: 180px;
+            flex-shrink: 0;
             border-radius: 50%;
-            object-fit: cover;
+            overflow: hidden;
             background-color: #cccccc;
         }
 
-        /* Bagian Kanan: Biodata */
-        .profile-right {
-            margin-top: 85px; /* Menyejajarkan teks dengan bagian tengah foto */
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        .bio-table {
-            border-collapse: collapse;
+        /* Informasi Profil */
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            flex: 1;
         }
 
-        .bio-table td {
-            padding: 12px 0;
-            font-size: 16px;
+        .info-item {
+            display: grid;
+            grid-template-columns: 90px 15px 1fr;
+            align-items: start;
+            font-size: 15px;
+            color: black;
+        }
+
+        .info-item strong {
             font-weight: bold;
-            color: #000000;
-            vertical-align: top;
         }
 
-        .bio-table td.label {
-            width: 110px;
-        }
-
-        /* Responsif untuk layar kecil */
+        /* Responsive */
         @media (max-width: 768px) {
-            .profile-wrapper {
+            .navbar {
+                padding: 0 15px;
+            }
+
+            .nav-menu {
+                gap: 8px;
+            }
+
+            .nav-menu a {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .container {
+                padding: 0 10px;
+            }
+
+            .green-board {
+                padding: 30px 20px;
+                min-height: 500px;
+            }
+
+            .profile-title {
+                text-align: center;
+            }
+
+            .profile-content {
                 flex-direction: column;
-                align-items: center;
                 gap: 30px;
+                padding: 0;
             }
-            .profile-right {
-                margin-top: 0;
+
+            .profile-photo {
+                width: 160px;
+                height: 160px;
             }
-            .bio-table td {
-                font-size: 14px;
+
+            .profile-info {
+                width: 100%;
+            }
+
+            .info-item {
+                grid-template-columns: 75px 10px 1fr;
+                font-size: 13px;
+                overflow-wrap: anywhere;
             }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- Bagian Navigasi (Sesuaikan href dengan route di web.php milikmu) -->
+    <!-- Navbar -->
     <nav class="navbar">
-        <div class="logo-circle">
-            <div class="logo-p"></div>
-        </div>
+
+        <a href="/" class="logo-circle">
+            <img src="<?php echo e(asset("image/pplg.png")); ?>" alt="Logo PPLG">
+        </a>
+
         <div class="nav-menu">
-            <a href="<?php echo e(url('/')); ?>">Dashboard</a>
-            <a href="<?php echo e(url('/dataguru')); ?>">data guru</a>
-            <a href="<?php echo e(url('/about')); ?>" class="active">about</a>
+            <a href="/">Dashboard</a>
+            <a href="/dataguru">data guru</a>
+            <a href="/about" class="active">about</a>
         </div>
+
     </nav>
 
-    <!-- Konten Profil -->
-    <main class="profile-container">
-        <div class="profile-wrapper">
-            
-            <!-- Sisi Kiri: Tulisan "profil saya" & Foto Bulat -->
-            <div class="profile-left">
-                <h2>profil saya</h2>
-                <!-- Simpan foto profil di folder public/images/profil.jpg -->
-                <img src="<?php echo e(asset('images/profil.jpg')); ?>" alt="Foto Profil" class="profile-photo">
+    <!-- Konten Utama -->
+    <main class="container">
+
+        <section class="green-board">
+
+            <h2 class="profile-title">profil saya</h2>
+
+            <div class="profile-content">
+
+                <!-- Foto Profil -->
+                <div class="profile-photo">
+                    <img src="<?php echo e(asset("image/kacau pisann.png")); ?>"
+                         alt="Foto Profil">
+                </div>
+
+                <!-- Informasi Profil -->
+                <div class="profile-info">
+
+                    <p class="info-item">
+                        <strong>nama</strong>
+                        <span>:</span>
+                        <span>Muhammad Dzakwan Muwahid</span>
+                    </p>
+
+                    <p class="info-item">
+                        <strong>kelas</strong>
+                        <span>:</span>
+                        <span>XI PPLG 1</span>
+                    </p>
+
+                    <p class="info-item">
+                        <strong>sekolah</strong>
+                        <span>:</span>
+                        <span>SMK Negeri 4 Tasikmalaya</span>
+                    </p>
+
+                    <p class="info-item">
+                        <strong>email</strong>
+                        <span>:</span>
+                        <span>muhammaddzakwanmuwahid9@gmail.com</span>
+                    </p>
+
+                </div>
+
             </div>
 
-            <!-- Sisi Kanan: Detail Biodata -->
-            <div class="profile-right">
-                <table class="bio-table">
-                    <tr>
-                        <td class="label">nama:</td>
-                        <td>Muhammad dzakwan muwahid</td>
-                    </tr>
-                    <tr>
-                        <td class="label">kelas:</td>
-                        <td>XI PPLG 1</td>
-                    </tr>
-                    <tr>
-                        <td class="label">sekolah:</td>
-                        <td>smk negeri 4 tasikmalaya</td>
-                    </tr>
-                    <tr>
-                        <td class="label">email:</td>
-                        <td>muhammaddzakwanmuwahid9@gmail.com</td>
-                    </tr>
-                </table>
-            </div>
+        </section>
 
-        </div>
     </main>
 
 </body>
-</html><?php /**PATH C:\laragon\www\asas_m.dzakwan.m_xipplg1_kkrpl\resources\views/about.blade.php ENDPATH**/ ?>
+</html>
+<?php /**PATH C:\laragon\www\asas_m.dzakwan.m_xipplg1_kkrpl\resources\views/about.blade.php ENDPATH**/ ?>
